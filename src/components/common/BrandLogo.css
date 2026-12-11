@@ -1,0 +1,68 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo__mark {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-smooth);
+}
+
+.brand-logo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+}
+
+.brand-logo:hover .brand-logo__mark {
+  transform: scale(1.05);
+}
+
+.brand-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-logo__name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+}
+
+.brand-logo__tagline {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  margin-top: 2px;
+}
+
+.brand-logo--dark .brand-logo__name {
+  color: var(--text-heading);
+}
+
+.brand-logo--light .brand-logo__name {
+  color: var(--color-white);
+}
+
+.brand-logo--sm .brand-logo__mark {
+  width: 38px;
+  height: 38px;
+}
+
+.brand-logo--sm .brand-logo__name {
+  font-size: 1.125rem;
+}

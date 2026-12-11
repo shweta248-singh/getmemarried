@@ -1,0 +1,137 @@
+:root {
+  /* Core Brand Colors */
+  --color-deep-green: #172c29;
+  --color-deep-green-dark: #0f1e1c;
+  --color-deep-green-light: #223e3a;
+  --color-champagne-gold: #b88955;
+  --color-champagne-gold-light: #d1a978;
+  --color-champagne-gold-dark: #9a6e3d;
+  --color-ivory: #f7f3ed;
+  --color-ivory-warm: #efe8dd;
+  --color-white: #ffffff;
+  --color-charcoal: #292727;
+
+  /* Semantic Surfaces & Text (Light Default) */
+  --bg-page: #f7f3ed;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f7f3ed;
+  --bg-surface-warm: #efe8dd;
+  --bg-input: #ffffff;
+  --bg-input-auth: #f7f3ed;
+  --bg-navbar-solid: rgba(247, 243, 237, 0.96);
+
+  --text-heading: #172c29;
+  --text-primary: #292727;
+  --text-secondary: #5a5550;
+  --text-muted: #7b756f;
+  --text-accent-gold: #9a6e3d;
+
+  /* Neutral & Semantic Tokens */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-light: #e5ddd1;
+  --color-border-gold: rgba(184, 137, 85, 0.35);
+  --color-surface-tint: rgba(23, 44, 41, 0.04);
+  --color-gold-tint: rgba(184, 137, 85, 0.12);
+  --color-error: #a63a3a;
+  --color-error-bg: rgba(166, 58, 58, 0.08);
+  --color-success: #1f5c47;
+  --color-success-bg: rgba(31, 92, 71, 0.09);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Centralized Typography Scale (Desktop & Mobile via clamp) */
+  --text-hero: clamp(2.05rem, 3.8vw, 3.35rem);
+  --text-page-title: clamp(1.625rem, 2.5vw, 2.25rem);
+  --text-section-title: clamp(1.375rem, 2.2vw, 1.875rem);
+  --text-subheading: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-card-title: clamp(1rem, 1.15vw, 1.125rem);
+  --text-body-lg: clamp(0.9375rem, 1.1vw, 1rem);
+  --text-body: 0.9375rem;
+  --text-body-sm: 0.875rem;
+  --text-table: 0.84375rem;
+  --text-table-head: 0.78125rem;
+  --text-caption: 0.8125rem;
+  --text-helper: 0.75rem;
+  --text-badge: 0.71875rem;
+  --text-dash-page: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-kpi: clamp(1.375rem, 1.8vw, 1.625rem);
+
+  /* Line Heights */
+  --lh-heading: 1.2;
+  --lh-body: 1.58;
+  --lh-table: 1.4;
+  --lh-button: 1.2;
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-label: 0.04em;
+  --tracking-eyebrow: 0.1em;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --section-padding-y: clamp(3.25rem, 5.5vw, 5.25rem);
+  --navbar-height: 78px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 20px rgba(23, 44, 41, 0.05);
+  --shadow-card: 0 12px 36px rgba(23, 44, 41, 0.08);
+  --shadow-elevated: 0 24px 60px rgba(23, 44, 41, 0.14);
+  --shadow-gold: 0 10px 28px rgba(184, 137, 85, 0.25);
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page: #0c1715;
+  --bg-surface: #132320;
+  --bg-surface-alt: #0f1d1b;
+  --bg-surface-warm: #172c29;
+  --bg-input: #0e1b19;
+  --bg-input-auth: #0e1b19;
+  --bg-navbar-solid: rgba(12, 23, 21, 0.95);
+
+  --text-heading: #f6f1e9;
+  --text-primary: #eae3d7;
+  --text-secondary: #c5bdb0;
+  --text-muted: #989186;
+  --text-accent-gold: #deb883;
+
+  --color-border-light: rgba(184, 137, 85, 0.24);
+  --color-border-gold: rgba(209, 169, 120, 0.45);
+  --color-surface-tint: rgba(255, 255, 255, 0.07);
+  --color-gold-tint: rgba(184, 137, 85, 0.16);
+
+  --color-error: #f19494;
+  --color-error-bg: rgba(241, 148, 148, 0.14);
+  --color-success: #79d4aa;
+  --color-success-bg: rgba(121, 212, 170, 0.14);
+
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38);
+  --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 10px 28px rgba(184, 137, 85, 0.2);
+}

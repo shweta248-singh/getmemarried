@@ -1,0 +1,33 @@
+.cta-banner__box {
+  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-deep-green) 0%, var(--color-deep-green-dark) 100%);
+  border: 1px solid rgba(184, 137, 85, 0.35);
+  box-shadow: var(--shadow-elevated);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.cta-banner__title {
+  color: var(--color-white);
+  font-size: var(--text-section-title);
+  max-width: 700px;
+}
+
+.cta-banner__text {
+  max-width: 580px;
+  font-size: var(--text-body-lg);
+  color: rgba(247, 243, 237, 0.84);
+  line-height: var(--lh-body);
+}
+
+.cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}

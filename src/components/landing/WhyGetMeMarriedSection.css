@@ -1,0 +1,88 @@
+.why-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.why-section::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 137, 85, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.why-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.benefit-card {
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid rgba(184, 137, 85, 0.35);
+  box-shadow: var(--shadow-elevated);
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-champagne-gold);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+}
+
+.benefit-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(184, 137, 85, 0.14);
+  color: var(--color-champagne-gold-dark);
+  margin-bottom: 1.25rem;
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.benefit-card:hover .benefit-card__icon {
+  background-color: var(--color-deep-green);
+  color: var(--color-champagne-gold-light);
+}
+
+.why-section .benefit-card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-card-title);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  color: var(--color-deep-green);
+  margin-bottom: 0.5rem;
+}
+
+.benefit-card__desc {
+  font-size: var(--text-body-sm);
+  line-height: var(--lh-body);
+  color: #544f4a;
+}
+
+@media (min-width: 640px) {
+  .why-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-section__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}

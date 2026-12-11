@@ -1,0 +1,297 @@
+.philosophy {
+  overflow-x: clip;
+}
+
+.philosophy__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.philosophy__visual {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.philosophy__frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--color-border-gold);
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-ivory-warm);
+}
+
+.philosophy__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.philosophy__frame:hover .philosophy__image {
+  transform: scale(1.03);
+}
+
+.philosophy__quote-card {
+  position: relative;
+  margin-top: -3.25rem;
+  margin-inline: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-deep-green);
+  color: var(--color-ivory);
+  border: 1px solid rgba(184, 137, 85, 0.45);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  z-index: 2;
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.philosophy__quote-card:hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+.philosophy__quote-icon {
+  color: var(--color-champagne-gold-light);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.philosophy__quote-card p {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--color-ivory);
+}
+
+.philosophy__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.philosophy__title {
+  font-size: var(--text-section-title);
+}
+
+.philosophy__lead {
+  font-size: var(--text-body-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-body);
+}
+
+.philosophy__pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.philosophy__pillar {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.05rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-subtle);
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.philosophy__pillar:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.philosophy__pillar-num {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-champagne-gold);
+  line-height: var(--lh-heading);
+  flex-shrink: 0;
+}
+
+.philosophy__pillar h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-card-title);
+  font-weight: var(--fw-semibold);
+  color: var(--text-heading);
+  margin-bottom: 0.25rem;
+}
+
+.philosophy__pillar p {
+  font-size: var(--text-body-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-body);
+}
+
+.philosophy__cta {
+  margin-top: 0.5rem;
+}
+
+/* 10-Stage Pathway Strip */
+.philosophy__pathway {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2.4rem);
+  border-radius: var(--radius-lg);
+  background-color: #172c29;
+  border: 1px solid rgba(209, 169, 120, 0.42);
+  box-shadow: var(--shadow-elevated);
+}
+
+.philosophy__pathway-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.65rem;
+}
+
+.philosophy__pathway-rule {
+  flex: 1;
+  max-width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(209, 169, 120, 0.72), transparent);
+}
+
+.philosophy__pathway-label {
+  font-size: var(--text-helper);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-champagne-gold-light);
+  text-align: center;
+}
+
+.philosophy__pathway-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.philosophy__stage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  border: 1px solid rgba(209, 169, 120, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    background-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.philosophy__stage-card--milestone {
+  background-color: #ffffff;
+  border-color: var(--color-champagne-gold);
+}
+
+.philosophy__stage-card:hover {
+  transform: translateY(-3px);
+  background-color: #ffffff;
+  border-color: var(--color-champagne-gold-light);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.philosophy__stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.philosophy__stage-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8efe0 0%, #efe0c6 100%);
+  border: 1px solid rgba(138, 88, 40, 0.48);
+  color: #7a4b1e;
+  box-shadow:
+    0 4px 10px rgba(122, 75, 30, 0.14),
+    0 0 0 3px rgba(184, 137, 85, 0.14);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.philosophy__stage-card--milestone .philosophy__stage-icon {
+  background: linear-gradient(135deg, #f5e6cd 0%, #ead2ae 100%);
+  border-color: rgba(122, 75, 30, 0.58);
+  color: #6b3f16;
+  box-shadow:
+    0 4px 12px rgba(122, 75, 30, 0.18),
+    0 0 0 3px rgba(184, 137, 85, 0.2);
+}
+
+.philosophy__stage-card:hover .philosophy__stage-icon,
+.philosophy__stage-icon:hover {
+  background: linear-gradient(135deg, #172c29 0%, #223e3a 100%);
+  border-color: var(--color-champagne-gold-light);
+  color: #f3d5a5;
+  transform: scale(1.08);
+  box-shadow:
+    0 8px 18px rgba(23, 44, 41, 0.34),
+    0 0 0 4px rgba(184, 137, 85, 0.22);
+}
+
+.philosophy__stage-num {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--fw-semibold);
+  color: #9a6e3d;
+  opacity: 0.88;
+  line-height: 1;
+}
+
+.philosophy__stage-title {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: var(--fw-semibold);
+  color: #172c29;
+  line-height: 1.35;
+}
+
+@media (min-width: 900px) {
+  .philosophy__pathway-track {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .philosophy__grid {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .philosophy__quote-card {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+  }
+}

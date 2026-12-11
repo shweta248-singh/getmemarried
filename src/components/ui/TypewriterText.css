@@ -1,0 +1,41 @@
+.typewriter {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 1.15em;
+}
+
+.typewriter__text {
+  background: linear-gradient(120deg, #fffdf9 0%, #f1d9b5 60%, #e4c18d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.typewriter__cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.88em;
+  margin-left: 5px;
+  background-color: var(--color-champagne-gold-light);
+  border-radius: 2px;
+  transform: translateY(0.08em);
+  animation: typewriter-pulse 0.95s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(209, 169, 120, 0.65);
+}
+
+@keyframes typewriter-pulse {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter__cursor {
+    display: none;
+  }
+}

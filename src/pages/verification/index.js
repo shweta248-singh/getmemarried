@@ -1,0 +1,13 @@
+export { default as VerificationLayout } from './layout/VerificationLayout';
+export { default as VerificationDashboard } from './dashboard/VerificationDashboard';
+export { default as IncomingRequests } from './requests/IncomingRequests';
+export { default as VerificationCases } from './cases/VerificationCases';
+export { default as VerificationCaseDetail } from './cases/VerificationCaseDetail';
+export { default as GuardianReports } from './reports/GuardianReports';
+export { default as Investigations } from './investigations/Investigations';
+export { default as CompletedVerification } from './completed/CompletedVerification';
+export { default as VerificationNotifications } from './notifications/VerificationNotifications';
+export { default as VerificationWallet } from './wallet/VerificationWallet';
+export { default as VerificationWithdrawals } from './withdrawals/VerificationWithdrawals';
+export { default as VerificationProfile } from './profile/VerificationProfile';
+export { default as VerificationSettings } from './settings/VerificationSettings';

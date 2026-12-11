@@ -1,0 +1,43 @@
+const VARIANT_MAP = {
+  New: 'gold',
+  Pending: 'gold',
+  Accepted: 'success',
+  Declined: 'danger',
+  'Newly Accepted': 'gold',
+  'Contact Pending': 'gold',
+  Contacted: 'success',
+  'Counselling In Progress': 'gold',
+  'Report Pending': 'danger',
+  'Under Verification': 'success',
+  Submitted: 'success',
+  'Submitted to Verification': 'gold',
+  Reviewed: 'success',
+  'Report Approved': 'success',
+  'Pending Verification': 'gold',
+  Completed: 'success',
+  'Submitted • Completed': 'success',
+  Paid: 'success',
+  'Paid to Wallet': 'success',
+  Approved: 'success',
+  'Approved • Verified': 'success',
+  Rejected: 'danger',
+  'Verification Declined': 'danger',
+  'More Information Required': 'gold',
+  Flagged: 'danger',
+  'Flagged for Verification Review': 'danger',
+  'Flagged for Investigation': 'danger',
+  'Pending Admin Review': 'gold',
+  'Flagged for Review': 'danger',
+  Open: 'danger',
+  'Open • Escalated': 'danger',
+  'Under Review': 'gold',
+  Low: 'muted',
+  Medium: 'gold',
+  High: 'danger',
+  Critical: 'danger',
+};
+
+export default function CaseStatusBadge({ status }) {
+  const variant = VARIANT_MAP[status] || 'muted';
+  return <span className={`gdn-badge gdn-badge--${variant}`}>{status}</span>;
+}
