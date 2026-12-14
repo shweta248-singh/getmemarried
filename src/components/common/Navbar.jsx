@@ -1,6 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, LogOut, User, Sun, Moon, Globe, ChevronDown, Check } from 'lucide-react';
+import {
+  Menu,
+  X,
+  LogOut,
+  User,
+  Sun,
+  Moon,
+  Globe,
+  ChevronDown,
+  ChevronRight,
+  Check,
+  Home,
+  HeartHandshake,
+  Sparkles,
+  ShieldCheck,
+  Mail,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import BrandLogo from './BrandLogo';
 import Button from '../ui/Button';
@@ -24,11 +40,11 @@ export default function Navbar() {
   const { language, setLanguage, languages, t } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.home, to: '/' },
-    { label: t.nav.about, to: '/about' },
-    { label: t.nav.services, to: '/#services' },
-    { label: 'Guardian Team', to: '/join-guardian-team' },
-    { label: t.nav.contact, to: '/contact' },
+    { label: t.nav.home, to: '/', icon: Home },
+    { label: t.nav.about, to: '/about', icon: HeartHandshake },
+    { label: t.nav.services, to: '/#services', icon: Sparkles },
+    { label: 'Guardian Team', to: '/join-guardian-team', icon: ShieldCheck },
+    { label: t.nav.contact, to: '/contact', icon: Mail },
   ];
 
   const isHomePage = location.pathname === '/';
@@ -41,8 +57,15 @@ export default function Navbar() {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    if (mobileOpen) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
@@ -54,7 +77,10 @@ export default function Navbar() {
       }
     };
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setLangMenuOpen(false);
+      if (e.key === 'Escape') {
+        setLangMenuOpen(false);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('keydown', handleEsc);
@@ -93,11 +119,12 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`navbar ${useLightHeader ? 'navbar--transparent' : 'navbar--solid'} ${
-        isScrolled ? 'navbar--scrolled' : ''
-      }`}
-    >
+    <>
+      <header
+        className={`navbar ${useLightHeader ? 'navbar--transparent' : 'navbar--solid'} ${
+          isScrolled ? 'navbar--scrolled' : ''
+        } ${mobileOpen ? 'navbar--drawer-open' : ''}`}
+      >
       <div className="container navbar__inner">
         <BrandLogo
           variant={useLightHeader || isDark ? 'light' : 'dark'}
@@ -246,81 +273,156 @@ export default function Navbar() {
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </div>
+        </div>
+      </header>
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            className="navbar__drawer"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="container navbar__drawer-inner">
-              <ul className="navbar__drawer-list">
-                {navLinks.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      onClick={(e) => handleNavClick(e, item.to)}
-                      className={`navbar__drawer-link ${
-                        isLinkActive(item.to) ? 'navbar__drawer-link--active' : ''
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <>
+            <motion.div
+              className="navbar__drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+            />
+            <motion.div
+              className="navbar__drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
+              initial={{ opacity: 0, x: '100%' }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: '100%' }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="navbar__drawer-inner">
+                <span className="navbar__drawer-section-label">Navigation</span>
+                <ul className="navbar__drawer-list">
+                  {navLinks.map((item) => {
+                    const NavIcon = item.icon;
+                    const active = isLinkActive(item.to);
+                    return (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          onClick={(e) => handleNavClick(e, item.to)}
+                          className={`navbar__drawer-link ${
+                            active ? 'navbar__drawer-link--active' : ''
+                          }`}
+                        >
+                          <span className="navbar__drawer-link-left">
+                            <span className="navbar__drawer-link-icon" aria-hidden="true">
+                              <NavIcon size={17} />
+                            </span>
+                            <span>{item.label}</span>
+                          </span>
+                          <ChevronRight size={16} className="navbar__drawer-chevron" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
 
-              <div className="navbar__drawer-prefs">
-                <span className="navbar__drawer-prefs-label">{t.nav.languageLabel}</span>
-                <div className="navbar__drawer-lang-row">
-                  {languages.map((lang) => (
+                <div className="navbar__drawer-card">
+                  <div className="navbar__drawer-prefs">
+                    <span className="navbar__drawer-prefs-label">{t.nav.languageLabel}</span>
+                    <div className="navbar__drawer-lang-row">
+                      {languages.map((lang) => (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          className={`navbar__drawer-lang-chip ${
+                            lang.code === language ? 'navbar__drawer-lang-chip--active' : ''
+                          }`}
+                          onClick={() => setLanguage(lang.code)}
+                        >
+                          {lang.nativeLabel}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="navbar__drawer-theme-row">
+                    <div>
+                      <span className="navbar__drawer-prefs-label" style={{ display: 'block' }}>
+                        Appearance
+                      </span>
+                      <span className="navbar__drawer-theme-status">
+                        {isDark ? 'Dark Theme Active' : 'Light Ivory Active'}
+                      </span>
+                    </div>
                     <button
-                      key={lang.code}
                       type="button"
-                      className={`navbar__drawer-lang-chip ${
-                        lang.code === language ? 'navbar__drawer-lang-chip--active' : ''
-                      }`}
-                      onClick={() => setLanguage(lang.code)}
+                      className="navbar__drawer-theme-pill"
+                      onClick={toggleTheme}
                     >
-                      {lang.nativeLabel}
+                      {isDark ? <Sun size={15} /> : <Moon size={15} />}
+                      <span>{isDark ? 'Light' : 'Dark'}</span>
                     </button>
-                  ))}
+                  </div>
+                </div>
+
+                <div className="navbar__drawer-actions">
+                  {user ? (
+                    <>
+                      <div className="navbar__drawer-user">
+                        <strong>
+                          {user.firstName} {user.lastName}
+                        </strong>
+                        <span>
+                          {user.role}
+                          {user.isDemo ? ` ${t.nav.previewSuffix}` : ''}
+                        </span>
+                      </div>
+                      <Button
+                        to={getDefaultRouteForRole(user.role)}
+                        variant="gold"
+                        fullWidth
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        Open {user.role} Portal
+                      </Button>
+                      <Button
+                        variant="outline"
+                        fullWidth
+                        onClick={() => {
+                          setMobileOpen(false);
+                          logout();
+                        }}
+                        icon={LogOut}
+                      >
+                        {t.nav.signOut}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        to="/login"
+                        variant="outline"
+                        fullWidth
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {t.nav.login}
+                      </Button>
+                      <Button
+                        to="/register"
+                        variant="gold"
+                        fullWidth
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {t.nav.getStarted}
+                      </Button>
+                    </>
+                  )}
                 </div>
               </div>
-
-              <div className="navbar__drawer-actions">
-                {user ? (
-                  <>
-                    <div className="navbar__drawer-user">
-                      {user.firstName} {user.lastName} ({user.role}
-                      {user.isDemo ? ` ${t.nav.previewSuffix}` : ''})
-                    </div>
-                    <Button to={getDefaultRouteForRole(user.role)} variant="gold" fullWidth>
-                      Open {user.role} Portal
-                    </Button>
-                    <Button variant="outline" fullWidth onClick={logout} icon={LogOut}>
-                      {t.nav.signOut}
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button to="/login" variant="outline" fullWidth>
-                      {t.nav.login}
-                    </Button>
-                    <Button to="/register" variant="gold" fullWidth>
-                      {t.nav.getStarted}
-                    </Button>
-                  </>
-                )}
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

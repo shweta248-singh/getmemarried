@@ -36,7 +36,7 @@ export default function CoupleCard({ couple, onContactInfo }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 120px), 1fr))',
           gap: '0.45rem 0.75rem',
           fontSize: '0.78rem',
           color: 'var(--text-secondary)',

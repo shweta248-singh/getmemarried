@@ -81,7 +81,7 @@ export default function Photos() {
                 border: '2px solid var(--color-champagne-gold)',
               }}
             />
-            <div style={{ flex: 1, minWidth: 220, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               <h3 style={{ fontSize: '1.15rem' }}>Your Main Introduction Portrait</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                 This photo appears in Discover, Likes, Matches, and your top Dashboard header.

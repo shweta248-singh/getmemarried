@@ -33,7 +33,7 @@ export default function AuditLogs() {
               Chronological accountability trail across user actions, safety resolutions, rules, and payouts.
             </p>
           </div>
-          <div style={{ position: 'relative', minWidth: '240px' }}>
+          <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '100%', minWidth: 0 }}>
             <Search size={15} style={{ position: 'absolute', left: '0.7rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
             <input
               type="search"

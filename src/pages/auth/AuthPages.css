@@ -6,7 +6,8 @@
   padding-top: calc(var(--navbar-height) + 1rem);
   padding-bottom: 1.25rem;
   background: linear-gradient(180deg, var(--bg-page) 0%, var(--bg-surface-warm) 100%);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .auth-page__backdrop {
@@ -339,7 +340,7 @@
 
 .auth-stepper__line {
   height: 1.5px;
-  min-width: 28px;
+  min-width: 12px;
   background-color: var(--color-border-light);
   margin-bottom: 1rem;
   transition: background-color var(--transition-smooth);
@@ -701,12 +702,32 @@
   }
 }
 
+@media (max-width: 639px) {
+  .auth-aside {
+    min-height: 290px;
+    padding: 1.15rem;
+  }
+
+  .auth-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .auth-otp-grid {
+    gap: 0.35rem;
+  }
+
+  .auth-otp-digit {
+    height: 44px;
+    font-size: 1.15rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .auth-page {
-    height: 100svh;
-    min-height: 600px;
-    padding-top: calc(var(--navbar-height) + 0.35rem);
-    padding-bottom: 0.45rem;
+    min-height: 100svh;
+    height: auto;
+    padding-top: calc(var(--navbar-height) + 0.5rem);
+    padding-bottom: 0.65rem;
   }
 
   .auth-shell--login {

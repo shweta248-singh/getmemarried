@@ -91,7 +91,7 @@ export default function Notifications() {
                   border: `1px solid ${notif.read ? 'var(--color-border-light)' : 'var(--color-border-gold)'}`,
                 }}
               >
-                <div style={{ flex: 1, minWidth: 220 }}>
+                <div style={{ flex: '1 1 180px', minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
                     <span className="dater-badge dater-badge--gold">{notif.category}</span>
                     {!notif.read && <span className="dater-badge dater-badge--success">Unread</span>}

@@ -47,7 +47,7 @@ export default function VerificationCases() {
               Sequential unique Case IDs (GMM-VRF-000001 format) linked directly to Guardian reports.
             </p>
           </div>
-          <div style={{ position: 'relative', minWidth: '240px' }}>
+          <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '100%', minWidth: 0 }}>
             <Search
               size={15}
               style={{

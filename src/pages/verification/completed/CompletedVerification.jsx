@@ -39,7 +39,7 @@ export default function CompletedVerification() {
               Archive of finalized Approved and Declined verification cases with officer decision logs.
             </p>
           </div>
-          <div style={{ position: 'relative', minWidth: '240px' }}>
+          <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '100%', minWidth: 0 }}>
             <Search
               size={15}
               style={{

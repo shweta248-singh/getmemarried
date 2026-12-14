@@ -227,7 +227,7 @@
 
 @media (min-width: 960px) {
   .gdn-table-wrap {
-    overflow-x: hidden;
+    overflow-x: auto;
   }
 
   .gdn-table {
@@ -454,7 +454,7 @@
 /* Quick Actions */
 .gdn-quick-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 0.75rem;
 }
 
@@ -486,14 +486,15 @@
 /* Earnings Bar Chart */
 .gdn-chart {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: end;
-  gap: 0.75rem;
+  gap: clamp(0.25rem, 1.4vw, 0.75rem);
   height: 195px;
   padding-top: 1.5rem;
 }
 
 .gdn-chart__col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -506,6 +507,17 @@
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--text-accent-gold);
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .gdn-chart__value {
+    font-size: 0.62rem;
+  }
+
+  .gdn-chart__label {
+    font-size: 0.68rem;
+  }
 }
 
 .gdn-chart__bar {

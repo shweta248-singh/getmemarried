@@ -140,7 +140,7 @@ export default function GuardianDashboard() {
               Open Assignments Queue →
             </Link>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.85rem' }}>
             {urgentAssignments.slice(0, 2).map((item) => (
               <div
                 key={item.id}

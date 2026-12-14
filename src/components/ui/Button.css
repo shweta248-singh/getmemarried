@@ -17,7 +17,15 @@
     transform var(--transition-fast),
     box-shadow var(--transition-smooth);
   white-space: nowrap;
+  max-width: 100%;
   position: relative;
+}
+
+@media (max-width: 479px) {
+  .gmm-btn {
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .gmm-btn:active:not(:disabled) {

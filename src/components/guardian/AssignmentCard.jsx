@@ -53,7 +53,7 @@ export default function AssignmentCard({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
           gap: '0.5rem',
           fontSize: '0.77rem',
           color: 'var(--text-muted)',

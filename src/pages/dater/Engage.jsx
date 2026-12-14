@@ -168,7 +168,7 @@ export default function Engage() {
                     border: '1px solid var(--color-border-gold)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: 1, minWidth: 240 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '1 1 200px', minWidth: 0 }}>
                     <img
                       src={cand.photo}
                       alt={cand.name}

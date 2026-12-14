@@ -368,8 +368,8 @@ export default function CoupleDetails() {
             onChange={(e) => setNewNote(e.target.value)}
             placeholder="Add a counselling observation or follow-up note..."
             style={{
-              flex: 1,
-              minWidth: 220,
+              flex: '1 1 200px',
+              minWidth: 0,
               padding: '0.6rem 0.9rem',
               borderRadius: '8px',
               border: '1px solid var(--color-border-light)',
@@ -400,8 +400,8 @@ export default function CoupleDetails() {
                     value={editingNoteText}
                     onChange={(e) => setEditingNoteText(e.target.value)}
                     style={{
-                      flex: 1,
-                      minWidth: 200,
+                      flex: '1 1 180px',
+                      minWidth: 0,
                       padding: '0.5rem 0.75rem',
                       borderRadius: '6px',
                       border: '1px solid var(--color-champagne-gold)',

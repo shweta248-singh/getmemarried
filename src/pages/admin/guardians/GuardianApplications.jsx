@@ -262,7 +262,9 @@ export default function GuardianApplications() {
                   borderRadius: '8px',
                   border: '1px solid var(--color-border-light)',
                   fontSize: '0.85rem',
-                  minWidth: '210px',
+                  flex: '1 1 180px',
+                  minWidth: 0,
+                  maxWidth: '100%',
                 }}
               />
               <Button type="submit" variant="outline" size="sm" icon={Search}>

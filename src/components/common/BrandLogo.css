@@ -1,9 +1,11 @@
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   text-decoration: none;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .brand-logo__mark {
@@ -31,6 +33,7 @@
   display: flex;
   flex-direction: column;
   line-height: 1.1;
+  min-width: 0;
 }
 
 .brand-logo__name {
@@ -65,4 +68,36 @@
 
 .brand-logo--sm .brand-logo__name {
   font-size: 1.125rem;
+}
+
+@media (max-width: 520px) {
+  .brand-logo {
+    gap: 0.45rem;
+  }
+
+  .brand-logo__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-logo__name {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-logo__tagline {
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-logo__tagline {
+    display: none;
+  }
 }

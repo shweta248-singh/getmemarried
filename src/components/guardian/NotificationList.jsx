@@ -27,7 +27,7 @@ export default function NotificationList({ notifications = [], onMarkRead, onDel
             border: `1px solid ${notif.read ? 'var(--color-border-light)' : 'var(--color-border-gold)'}`,
           }}
         >
-          <div style={{ flex: 1, minWidth: 220 }}>
+          <div style={{ flex: '1 1 180px', minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
               <span className="gdn-badge gdn-badge--gold">{notif.category}</span>
               {!notif.read && <span className="gdn-badge gdn-badge--success">Unread</span>}
